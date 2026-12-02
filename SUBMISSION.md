@@ -138,15 +138,15 @@ Specific beats polite.
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
-TODO (write this yourself, in your own words)
+On an 8 GB M3 Mac the main problem was memory, not Otari. I tried a 7B model (qwen2.5:7b) as a cleaner; pulling and running it pushed the machine into swap and froze the Mac for about an hour. To reproduce: `ollama pull qwen2.5:7b`, set it as the model in a `team.yml`, run `make fight` on 8 GB. I went back to the 3B model. A full scored `make fight` also takes 20 to 25 minutes on this machine, so I could only test a few ideas per hour; I wrote my own team-only harness (no stock run) to iterate faster. Also, after an OS update restart, Docker, Ollama and Otari were all down and the earlier run folders were gone, and I had to bring everything up again by hand.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-TODO (write this yourself, in your own words)
+A per-stage view of what each stage actually changed. The fight card shows rows lost or garbled per stage, but not which cells a stage fixed or broke, so I wrote my own diff script to find that out. I also wanted the "refused" count explained next to the number: my team shows 85 refused, which is just the referee refusing drop flags on unique rows, and it looks like an error until you read the code. And I looked for a clear note in the config docs on how `route` keys match (exact stripped values, `*` as catch-all, no route inside a route), which I had to learn by trial.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
-TODO (write this yourself, in your own words)
+Yes, for routing and visibility. One endpoint in front of Ollama, a team file I can change without touching code, per-key usage and latency in the gateway log, and route stages that let a 3B model work on tiny, well-chosen groups of rows were what moved my score from about 44% to about 93%. What would stop me from using it for something bigger is the lack of per-stage quality feedback: I could see cost and time per stage but had to build the quality measurement myself.
 
 ## 4. Video
 
