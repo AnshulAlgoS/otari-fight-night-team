@@ -150,4 +150,6 @@ Yes, for routing and visibility. One endpoint in front of Ollama, a team file I 
 
 ## 4. Video
 
-TODO: link to your screen recording (up to 3 minutes, your own voice).
+https://youtu.be/sdkkzZZC2f4
+
+Screen recording and voice are my own (about 3 minutes). The intro and chart slides are motion graphics rendered from a script. The live demo in the video is a 20-row run (seed 611415: 97.1% vs 52.9%); the scored run is the 50-row card in section 1.
