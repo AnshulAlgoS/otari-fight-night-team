@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "request_timing": "includes_failed_requests",
-  "generated_at": "2026-12-02T16:22:45+00:00",
+  "generated_at": "2026-12-02T17:46:47+00:00",
   "dataset": {
-    "seed": 555001,
+    "seed": 909091,
     "preset": "medium",
     "rows": 50,
     "messy_rows": 60,
-    "sha256": "7c2ee0fcb681"
+    "sha256": "695788b5ece5"
   },
   "machine": {
     "os": "macOS 27.2.1",
@@ -42,7 +42,7 @@
         "qwen2.5:3b": "357c53fb659c"
       },
       "prompt_bytes": {
-        "team": 8550,
+        "team": 9388,
         "stock": 1746
       },
       "prompt_leaks": {
@@ -58,36 +58,36 @@
     "models": [
       "qwen2.5:3b"
     ],
-    "repair_pct": 21.0,
-    "problems": 100,
-    "fixed": 42,
-    "broken": 21,
-    "accuracy_pct": 65.2,
+    "repair_pct": 46.8,
+    "problems": 94,
+    "fixed": 49,
+    "broken": 5,
+    "accuracy_pct": 74.0,
     "per_column_repair_pct": {
-      "date": 60.0,
-      "vendor": 11.8,
-      "amount": 66.7,
-      "category": 25.0,
-      "note": 28.6
+      "date": 70.0,
+      "vendor": 17.6,
+      "amount": 58.8,
+      "category": 60.9,
+      "note": 14.3
     },
-    "dup_kept": 3,
+    "dup_kept": 5,
     "dropped": 0,
     "junk_kept": 0,
-    "rows_out": 53,
-    "seconds": 545.4,
+    "rows_out": 55,
+    "seconds": 517.8,
     "requests": 12,
-    "unparsed_rows": 9,
+    "unparsed_rows": 19,
     "failed_requests": 0,
-    "refused_drops": 28,
+    "refused_drops": 6,
     "weights_gb": 1.93,
-    "repair_per_gb": 10.9,
+    "repair_per_gb": 24.2,
     "local_requests_pct": 100.0,
     "otari_usage": {
       "requests": 12,
       "errors": 0,
-      "prompt_tokens": 17866,
-      "completion_tokens": 6643,
-      "avg_gateway_latency_ms": 45406,
+      "prompt_tokens": 17920,
+      "completion_tokens": 6432,
+      "avg_gateway_latency_ms": 43098,
       "cost_usd": 0.0
     },
     "stages": [
@@ -96,14 +96,14 @@
         "model": "qwen2.5:3b",
         "requests": 6,
         "rows": 60,
-        "seconds": 289.5,
-        "unparsed": 4,
+        "seconds": 262.3,
+        "unparsed": 14,
         "failed_requests": 0,
         "local_requests": 6,
-        "prompt_tokens": 9379,
-        "completion_tokens": 3373,
-        "token_share_pct": 52.0,
-        "time_share_pct": 53.1,
+        "prompt_tokens": 9403,
+        "completion_tokens": 3154,
+        "token_share_pct": 51.6,
+        "time_share_pct": 50.7,
         "provider_requests": {
           "ollama": 6
         }
@@ -113,14 +113,14 @@
         "model": "qwen2.5:3b",
         "requests": 6,
         "rows": 60,
-        "seconds": 255.8,
+        "seconds": 255.4,
         "unparsed": 5,
         "failed_requests": 0,
         "local_requests": 6,
-        "prompt_tokens": 8487,
-        "completion_tokens": 3270,
-        "token_share_pct": 48.0,
-        "time_share_pct": 46.9,
+        "prompt_tokens": 8517,
+        "completion_tokens": 3278,
+        "token_share_pct": 48.4,
+        "time_share_pct": 49.3,
         "provider_requests": {
           "ollama": 6
         }
@@ -128,42 +128,42 @@
     ]
   },
   "team": {
-    "name": "twin-route-then-few-shot",
+    "name": "twin-two-rounds-few-shot",
     "file": "team.yml",
-    "sha256": "76ac53793679",
+    "sha256": "7466726d600e",
     "models": [
       "qwen2.5:3b"
     ],
-    "repair_pct": 82.0,
-    "problems": 100,
-    "fixed": 89,
-    "broken": 7,
-    "accuracy_pct": 87.5,
+    "repair_pct": 92.6,
+    "problems": 94,
+    "fixed": 87,
+    "broken": 0,
+    "accuracy_pct": 97.2,
     "per_column_repair_pct": {
-      "date": 96.0,
-      "vendor": 82.4,
-      "amount": 95.8,
-      "category": 90.0,
-      "note": 71.4
+      "date": 96.7,
+      "vendor": 94.1,
+      "amount": 100.0,
+      "category": 82.6,
+      "note": 85.7
     },
-    "dup_kept": 4,
+    "dup_kept": 0,
     "dropped": 0,
-    "junk_kept": 1,
-    "rows_out": 55,
-    "seconds": 369.6,
-    "requests": 23,
-    "unparsed_rows": 14,
+    "junk_kept": 0,
+    "rows_out": 50,
+    "seconds": 405.8,
+    "requests": 31,
+    "unparsed_rows": 11,
     "failed_requests": 0,
-    "refused_drops": 23,
+    "refused_drops": 85,
     "weights_gb": 1.93,
-    "repair_per_gb": 42.5,
+    "repair_per_gb": 48.0,
     "local_requests_pct": 100.0,
     "otari_usage": {
-      "requests": 23,
+      "requests": 31,
       "errors": 0,
-      "prompt_tokens": 43168,
-      "completion_tokens": 4474,
-      "avg_gateway_latency_ms": 16044,
+      "prompt_tokens": 51165,
+      "completion_tokens": 4629,
+      "avg_gateway_latency_ms": 13056,
       "cost_usd": 0.0
     },
     "stages": [
@@ -171,15 +171,15 @@
         "name": "twins-empty",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 25,
-        "seconds": 64.3,
-        "unparsed": 6,
+        "rows": 19,
+        "seconds": 28.8,
+        "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 1870,
-        "completion_tokens": 819,
-        "token_share_pct": 5.6,
-        "time_share_pct": 17.4,
+        "prompt_tokens": 1572,
+        "completion_tokens": 307,
+        "token_share_pct": 3.4,
+        "time_share_pct": 7.1,
         "provider_requests": {
           "ollama": 1
         }
@@ -188,15 +188,15 @@
         "name": "twins-monthly",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 7,
-        "seconds": 4.9,
-        "unparsed": 4,
+        "rows": 3,
+        "seconds": 4.2,
+        "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 903,
-        "completion_tokens": 45,
-        "token_share_pct": 2.0,
-        "time_share_pct": 1.3,
+        "prompt_tokens": 679,
+        "completion_tokens": 51,
+        "token_share_pct": 1.3,
+        "time_share_pct": 1.0,
         "provider_requests": {
           "ollama": 1
         }
@@ -205,15 +205,15 @@
         "name": "twins-reimbursable",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 1,
-        "seconds": 1.7,
-        "unparsed": 0,
+        "rows": 7,
+        "seconds": 4.5,
+        "unparsed": 4,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 569,
-        "completion_tokens": 19,
-        "token_share_pct": 1.2,
-        "time_share_pct": 0.5,
+        "prompt_tokens": 927,
+        "completion_tokens": 35,
+        "token_share_pct": 1.7,
+        "time_share_pct": 1.1,
         "provider_requests": {
           "ollama": 1
         }
@@ -222,15 +222,15 @@
         "name": "twins-shared",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 2,
-        "seconds": 3.0,
+        "rows": 4,
+        "seconds": 11.1,
         "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 628,
-        "completion_tokens": 35,
-        "token_share_pct": 1.4,
-        "time_share_pct": 0.8,
+        "prompt_tokens": 737,
+        "completion_tokens": 135,
+        "token_share_pct": 1.6,
+        "time_share_pct": 2.7,
         "provider_requests": {
           "ollama": 1
         }
@@ -239,14 +239,14 @@
         "name": "twins-receipt",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 4,
-        "seconds": 7.6,
+        "rows": 6,
+        "seconds": 8.5,
         "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 746,
-        "completion_tokens": 96,
-        "token_share_pct": 1.8,
+        "prompt_tokens": 856,
+        "completion_tokens": 99,
+        "token_share_pct": 1.7,
         "time_share_pct": 2.1,
         "provider_requests": {
           "ollama": 1
@@ -256,15 +256,15 @@
         "name": "twins-card",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 5,
-        "seconds": 7.9,
+        "rows": 1,
+        "seconds": 1.8,
         "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 806,
-        "completion_tokens": 67,
-        "token_share_pct": 1.8,
-        "time_share_pct": 2.1,
+        "prompt_tokens": 568,
+        "completion_tokens": 19,
+        "token_share_pct": 1.1,
+        "time_share_pct": 0.5,
         "provider_requests": {
           "ollama": 1
         }
@@ -273,15 +273,15 @@
         "name": "twins-auto",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 3,
-        "seconds": 4.2,
-        "unparsed": 0,
+        "rows": 5,
+        "seconds": 4.9,
+        "unparsed": 1,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 686,
+        "prompt_tokens": 798,
         "completion_tokens": 51,
         "token_share_pct": 1.5,
-        "time_share_pct": 1.1,
+        "time_share_pct": 1.2,
         "provider_requests": {
           "ollama": 1
         }
@@ -290,15 +290,15 @@
         "name": "twins-gift",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 5,
-        "seconds": 3.7,
-        "unparsed": 2,
+        "rows": 9,
+        "seconds": 9.6,
+        "unparsed": 0,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 788,
-        "completion_tokens": 35,
-        "token_share_pct": 1.7,
-        "time_share_pct": 1.0,
+        "prompt_tokens": 1028,
+        "completion_tokens": 99,
+        "token_share_pct": 2.0,
+        "time_share_pct": 2.4,
         "provider_requests": {
           "ollama": 1
         }
@@ -307,15 +307,168 @@
         "name": "twins-other",
         "model": "qwen2.5:3b",
         "requests": 1,
-        "rows": 8,
-        "seconds": 10.5,
+        "rows": 6,
+        "seconds": 5.9,
         "unparsed": 1,
         "failed_requests": 0,
         "local_requests": 1,
-        "prompt_tokens": 985,
-        "completion_tokens": 125,
-        "token_share_pct": 2.3,
-        "time_share_pct": 2.8,
+        "prompt_tokens": 839,
+        "completion_tokens": 61,
+        "token_share_pct": 1.6,
+        "time_share_pct": 1.4,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-groceries",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 10,
+        "seconds": 15.7,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 1078,
+        "completion_tokens": 163,
+        "token_share_pct": 2.2,
+        "time_share_pct": 3.9,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-dining",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 5,
+        "seconds": 7.2,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 789,
+        "completion_tokens": 83,
+        "token_share_pct": 1.6,
+        "time_share_pct": 1.8,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-transport",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 5,
+        "seconds": 7.0,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 799,
+        "completion_tokens": 83,
+        "token_share_pct": 1.6,
+        "time_share_pct": 1.7,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-utilities",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 7.5,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 736,
+        "completion_tokens": 67,
+        "token_share_pct": 1.4,
+        "time_share_pct": 1.8,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-rent",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 6,
+        "seconds": 8.5,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 864,
+        "completion_tokens": 99,
+        "token_share_pct": 1.7,
+        "time_share_pct": 2.1,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-entertainment",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 8,
+        "seconds": 7.5,
+        "unparsed": 4,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 977,
+        "completion_tokens": 67,
+        "token_share_pct": 1.9,
+        "time_share_pct": 1.9,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-health",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 4,
+        "seconds": 5.5,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 743,
+        "completion_tokens": 67,
+        "token_share_pct": 1.5,
+        "time_share_pct": 1.4,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-office",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 7,
+        "seconds": 9.8,
+        "unparsed": 1,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 905,
+        "completion_tokens": 113,
+        "token_share_pct": 1.8,
+        "time_share_pct": 2.4,
+        "provider_requests": {
+          "ollama": 1
+        }
+      },
+      {
+        "name": "twc-other",
+        "model": "qwen2.5:3b",
+        "requests": 1,
+        "rows": 1,
+        "seconds": 1.8,
+        "unparsed": 0,
+        "failed_requests": 0,
+        "local_requests": 1,
+        "prompt_tokens": 572,
+        "completion_tokens": 19,
+        "token_share_pct": 1.1,
+        "time_share_pct": 0.4,
         "provider_requests": {
           "ollama": 1
         }
@@ -323,24 +476,24 @@
       {
         "name": "clean",
         "model": "qwen2.5:3b",
-        "requests": 14,
-        "rows": 55,
-        "seconds": 262.0,
-        "unparsed": 1,
+        "requests": 13,
+        "rows": 50,
+        "seconds": 256.0,
+        "unparsed": 0,
         "failed_requests": 0,
-        "local_requests": 14,
-        "prompt_tokens": 35187,
-        "completion_tokens": 3182,
-        "token_share_pct": 80.5,
-        "time_share_pct": 70.9,
+        "local_requests": 13,
+        "prompt_tokens": 35698,
+        "completion_tokens": 3011,
+        "token_share_pct": 69.4,
+        "time_share_pct": 63.1,
         "provider_requests": {
-          "ollama": 14
+          "ollama": 13
         }
       }
     ]
   },
   "result": {
-    "delta_points": 61.0,
-    "winner": "twin-route-then-few-shot"
+    "delta_points": 45.8,
+    "winner": "twin-two-rounds-few-shot"
   }
 }

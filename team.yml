@@ -1,79 +1,159 @@
-name: twin-route-then-few-shot
-# Exact duplicate rows share every field, so rows grouped by their note always land
-# together with their twin. Each small group goes to a twin-spotter; then the
-# few-shot cleaner run on what is left (a checker stage was measured and removed: no gain, 40% slower).
+# twin-two-rounds: exact duplicates share every field, so routing by a column co-locates a twin with its pair.
+# Round 1 routes by note, round 2 by category (different groups, so a twin missed once is caught once more).
+# Each tiny group goes to a spotter that may only answer {"id","drop"}. Then one few-shot cleaner.
+name: twin-two-rounds-few-shot
 stages:
-  - name: twin-route
-    type: route
-    by: note
-    to:
-      "": twins-empty
-      "monthly": twins-monthly
-      "reimbursable": twins-reimbursable
-      "shared with roommate": twins-shared
-      "receipt attached": twins-receipt
-      "paid by card": twins-card
-      "auto-pay": twins-auto
-      "gift": twins-gift
-      "*": twins-other
-
-  - name: twins-empty
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-monthly
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-reimbursable
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-shared
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-receipt
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-card
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-auto
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-gift
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: twins-other
-    type: map
-    model: qwen2.5:3b
-    batch: 40
-    prompt: prompts/twins_fs.md
-
-  - name: clean
-    type: map
-    model: qwen2.5:3b
-    batch: 4
-    prompt: prompts/fewshot_clean2.md
-
+- name: twin-route
+  type: route
+  by: note
+  to:
+    ? ''
+    : twins-empty
+    monthly: twins-monthly
+    reimbursable: twins-reimbursable
+    shared with roommate: twins-shared
+    receipt attached: twins-receipt
+    paid by card: twins-card
+    auto-pay: twins-auto
+    gift: twins-gift
+    '*': twins-other
+- name: twins-empty
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-monthly
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-reimbursable
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-shared
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-receipt
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-card
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-auto
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-gift
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twins-other
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twin-route-2
+  type: route
+  by: category
+  to:
+    groceries: twc-groceries
+    Groceries: twc-groceries
+    GROCERY: twc-groceries
+    food shopping: twc-groceries
+    supermarket: twc-groceries
+    dining: twc-dining
+    Dining: twc-dining
+    restaurants: twc-dining
+    Food & Dining: twc-dining
+    eating out: twc-dining
+    transport: twc-transport
+    Transport: twc-transport
+    transportation: twc-transport
+    Travel: twc-transport
+    commute: twc-transport
+    utilities: twc-utilities
+    Utilities: twc-utilities
+    bills: twc-utilities
+    UTILITY: twc-utilities
+    power/water: twc-utilities
+    rent: twc-rent
+    Rent: twc-rent
+    housing: twc-rent
+    RENT: twc-rent
+    apartment: twc-rent
+    entertainment: twc-entertainment
+    Entertainment: twc-entertainment
+    fun: twc-entertainment
+    leisure: twc-entertainment
+    Movies & Music: twc-entertainment
+    health: twc-health
+    Health: twc-health
+    medical: twc-health
+    Healthcare: twc-health
+    pharmacy: twc-health
+    office: twc-office
+    Office: twc-office
+    office supplies: twc-office
+    work: twc-office
+    Supplies: twc-office
+    '*': twc-other
+- name: twc-groceries
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-dining
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-transport
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-utilities
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-rent
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-entertainment
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-health
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-office
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: twc-other
+  type: map
+  model: qwen2.5:3b
+  batch: 40
+  prompt: prompts/twins_fs.md
+- name: clean
+  type: map
+  model: qwen2.5:3b
+  batch: 4
+  prompt: prompts/fewshot_clean3.md
