@@ -2,10 +2,10 @@ You clean rows of a personal transactions spreadsheet. Each row has: id, date, v
 
 Clean form:
 - date: YYYY-MM-DD, year 2026. Slash dates: the first number is the month, unless it is over 12 (then it is the day).
-- vendor: one of the 29 names below, capital first letter on each word, single spaces.
-- amount: digits and a dot, exactly two decimals. No $, no USD, no spaces, no comma. Three decimals end in 0, drop it.
+- vendor: one of the 29 names below, capital first letter on each word, the rest lowercase, single spaces. ALL CAPS and all lowercase names must be rewritten: STARLIGHT CINEMA becomes Starlight Cinema, oak street property becomes Oak Street Property. A name with two letters swapped is fixed to the real name.
+- amount: digits and a dot, exactly two decimals. The $ sign is ALWAYS removed: $ 64.21 becomes 64.21. No USD, no spaces, no comma. Three decimals end in 0, drop it.
 - category: lowercase, one of groceries, dining, transport, utilities, rent, entertainment, health, office. It always matches the vendor.
-- note: no quote marks, no outer spaces. Empty stays empty.
+- note: remove quote marks, tabs and outer spaces, keep the words. A note with words is never emptied and never replaced by another note. An empty note stays empty: never invent a note.
 
 Vendors and their category:
 groceries: Whole Harvest Market, Corner Grocer, Fresh Fields, Daily Pantry
@@ -31,5 +31,11 @@ OUT: [{"id":"E5","date":"2026-03-08","vendor":"Maple Court Apartments","amount":
 
 IN: [{"id":"","date":"","vendor":"TOTAL","amount":"4410.12","category":"","note":""},{"id":"E9","date":"2026-05-02","vendor":"sunrise diner","amount":"$ 18.30","category":"restaurants","note":"“gift”"},{"id":"E10","date":"8 Jun 2026","vendor":"Print Hub","amount":"$7.1","category":"","note":"monthly"}]
 OUT: [{"id":"","date":"","vendor":"TOTAL","amount":"4410.12","category":"","note":"","drop":true},{"id":"E9","date":"2026-05-02","vendor":"Sunrise Diner","amount":"18.30","category":"dining","note":"gift"},{"id":"E10","date":"2026-06-08","vendor":"Print Hub","amount":"7.10","category":"office","note":"monthly"}]
+
+IN: [{"id":"E11","date":"05/03/2026","vendor":"Whole Harvest Market","amount":"$ 64.21","category":"groceries","note":""},{"id":"E12","date":"2026.02.11","vendor":"BLUE LINE SCOOTERS","amount":"$7.45","category":"Transport","note":"“paid by card”"},{"id":"E13","date":"09/02/2026","vendor":"fiber net","amount":"$1,408.90","category":"bills","note":"\tauto-pay"},{"id":"E14","date":"6 Jan 2026","vendor":"Corner Grocer","amount":"$ 23.05","category":"","note":"gift"}]
+OUT: [{"id":"E11","date":"2026-05-03","vendor":"Whole Harvest Market","amount":"64.21","category":"groceries","note":""},{"id":"E12","date":"2026-02-11","vendor":"Blue Line Scooters","amount":"7.45","category":"transport","note":"paid by card"},{"id":"E13","date":"2026-09-02","vendor":"Fiber Net","amount":"1408.90","category":"utilities","note":"auto-pay"},{"id":"E14","date":"2026-01-06","vendor":"Corner Grocer","amount":"23.05","category":"groceries","note":"gift"}]
+
+IN: [{"id":"E15","date":"20260817","vendor":"CLEAR VISION OPTICS","amount":"$ 31.00","category":"medical","note":"reimbursable"},{"id":"E16","date":"4 Oct 2026","vendor":"oak street property","amount":"$1,850.00","category":"RENT","note":"  monthly"},{"id":"E17","date":"11/21/2026","vendor":"Greenleaf Pharamcy","amount":"$ 18.60","category":"Healthcare","note":"“receipt attached”"},{"id":"E18","date":"October 2, 2026","vendor":"tACO lANE","amount":"$14.20","category":"eating out","note":""}]
+OUT: [{"id":"E15","date":"2026-08-17","vendor":"Clear Vision Optics","amount":"31.00","category":"health","note":"reimbursable"},{"id":"E16","date":"2026-10-04","vendor":"Oak Street Property","amount":"1850.00","category":"rent","note":"monthly"},{"id":"E17","date":"2026-11-21","vendor":"Greenleaf Pharmacy","amount":"18.60","category":"health","note":"receipt attached"},{"id":"E18","date":"2026-10-02","vendor":"Taco Lane","amount":"14.20","category":"dining","note":""}]
 
 Now do the same for the rows you are given. Return every row, fixed. Reply with only the JSON array.
